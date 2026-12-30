@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ta">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>அர்ஜுனனின் பிரபஞ்சப் பயணம் — ஏழு ஆவரணங்களுக்கு அப்பால்</title>
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script src="assets/vendor/gsap.min.js"></script>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="672.190"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <!-- HyperFrames visual chapter markers -->
+      <div id="mark-ch1" class="clip hf-marker" data-start="0.000" data-duration="126.551" data-track-index="0" data-label="01 பிரம்மாண்டம் & ஏழு சுவர்கள்"></div>
+      <div id="mark-ch2" class="clip hf-marker" data-start="126.551" data-duration="104.742" data-track-index="0" data-label="02 அர்ஜுனனின் சபதம்"></div>
+      <div id="mark-ch3" class="clip hf-marker" data-start="231.293" data-duration="109.627" data-track-index="0" data-label="03 காரிருளும் சுதர்சன சக்கரமும்"></div>
+      <div id="mark-ch4" class="clip hf-marker" data-start="340.920" data-duration="62.894" data-track-index="0" data-label="04 காலத்தைக் கடந்த பேரொளி"></div>
+      <div id="mark-ch5" class="clip hf-marker" data-start="403.814" data-duration="90.506" data-track-index="0" data-label="05 ஆதிசேஷனில் மகாவிஷ்ணு"></div>
+      <div id="mark-ch6" class="clip hf-marker" data-start="494.320" data-duration="112.579" data-track-index="0" data-label="06 துளையும் அன்னை கங்கையும்"></div>
+      <div id="mark-ch7" class="clip hf-marker" data-start="606.899" data-duration="65.291" data-track-index="0" data-label="∞ உள்ளிருக்கும் பேரொளி"></div>
+
+      <!-- Voiceover audio clips synced to SRT timeline -->
+      <audio id="vo-ch1" class="clip" src="voiceover/arjuna'sjourneyCP1.mp3" data-start="1.400" data-duration="123.951" data-volume="1" data-fade-in="0.08" data-fade-out="0.12" data-track-index="1"></audio>
+      <audio id="vo-ch2" class="clip" src="voiceover/arjuna'sjourneyCP2.mp3" data-start="128.551" data-duration="101.642" data-volume="1" data-fade-in="0.08" data-fade-out="0.12" data-track-index="1"></audio>
+      <audio id="vo-ch3" class="clip" src="voiceover/arjuna'sjourneyCP3.mp3" data-start="233.293" data-duration="106.527" data-volume="1" data-fade-in="0.08" data-fade-out="0.12" data-track-index="1"></audio>
+      <audio id="vo-ch4" class="clip" src="voiceover/arjuna'sjourneyCP4.mp3" data-start="342.920" data-duration="59.794" data-volume="1" data-fade-in="0.08" data-fade-out="0.12" data-track-index="1"></audio>
+      <audio id="vo-ch5" class="clip" src="voiceover/arjuna'sjourneyCP5.mp3" data-start="405.814" data-duration="87.406" data-volume="1" data-fade-in="0.08" data-fade-out="0.12" data-track-index="1"></audio>
+      <audio id="vo-ch6" class="clip" src="voiceover/arjuna'sjourneyCP6.mp3" data-start="496.320" data-duration="109.479" data-volume="1" data-fade-in="0.08" data-fade-out="0.12" data-track-index="1"></audio>
+      <audio id="vo-ch7" class="clip" src="voiceover/arjuna'sjourneyCP7.mp3" data-start="608.899" data-duration="60.291" data-volume="1" data-fade-in="0.08" data-fade-out="0.12" data-track-index="1"></audio>
+      <!-- Optional BGM: add bgm/bgm_mix.mp3 and re-run scripts/generate_index.py -->
+
+      <!-- Animated procedural Canvas 2D stage -->
+      <canvas id="stage-canvas" width="1920" height="1080" data-layout-allow-overflow></canvas>
+      <div id="atmosphere-layer"></div>
+      <div id="film-grain"></div>
+      <div id="cinema-frame"></div>
+      <div id="dim"></div>
+      <div id="scrim"></div>
+
+      <!-- Sharp HarfBuzz Tamil overlay layers (populated per scene by player.js) -->
+      <div id="overlay-layer"></div>
+
+      <!-- Persistent top-left chapter pill -->
+      <div id="chapter-hud" data-layout-ignore>
+        <div id="hud-num" class="hud-num" data-layout-ignore>01</div>
+        <div class="hud-meta">
+          <div id="hud-kicker" class="hud-kicker" data-layout-ignore>PROLOGUE</div>
+          <div id="hud-title" class="hud-title" data-layout-ignore>பிரம்மாண்டம் &amp; ஏழு சுவர்கள்</div>
+        </div>
+      </div>
+
+      <!-- Fullscreen chapter bumper card -->
+      <div id="chapter-bumper">
+        <div id="bumper-kicker" class="bumper-kicker" data-layout-ignore>CHAPTER I</div>
+        <div class="bumper-rule"></div>
+        <div id="bumper-title" class="bumper-title">அர்ஜுனனின் சபதம்</div>
+        <div id="bumper-sub" class="bumper-sub">துவாரகை · காண்டீபம் · சரபஞ்சரம்</div>
+      </div>
+
+      <!-- Exact SRT lower-third subtitle band -->
+      <div id="subtitle-wrap">
+        <div id="subtitle-box"></div>
+      </div>
+
+      <!-- Bottom golden progress indicator -->
+      <div id="progress-track">
+        <div id="progress-fill"></div>
+      </div>
+
+      <!-- Dip-to-black chapter transition cover -->
+      <div id="fade-cover"></div>
+    </div>
+
+    <script src="assets/data/timeline.js"></script>
+    <script src="assets/engine.js"></script>
+    <script src="assets/scenes/ch1.js"></script>
+    <script src="assets/scenes/ch2.js"></script>
+    <script src="assets/scenes/ch3.js"></script>
+    <script src="assets/scenes/ch4.js"></script>
+    <script src="assets/scenes/ch5.js"></script>
+    <script src="assets/scenes/ch6.js"></script>
+    <script src="assets/scenes/ch7.js"></script>
+    <script src="assets/player.js"></script>
+  </body>
+</html>

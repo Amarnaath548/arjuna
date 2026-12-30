@@ -1,0 +1,28 @@
+# HyperFrames generated cache, state, and artifacts
+.hyperframes/
+.thumbnails/
+
+# Verification snapshots and rendered video outputs
+snapshots/
+snapshots_v2/
+out/
+output/
+renders/
+*.mp4
+*.webm
+*.mov
+
+# Node (in case you install packages later)
+node_modules/
+npm-debug.log*
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
