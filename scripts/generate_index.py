@@ -45,6 +45,19 @@ def main() -> None:
     else:
         bgm_tag = "\n      <!-- Optional BGM: add bgm/bgm_mix.mp3 and re-run scripts/generate_index.py -->"
 
+    sfx_tag = ""
+    if (ROOT / "sfx" / "sfx_mix.mp3").exists():
+        sfx_tag = (
+            f'\n      <audio id="sfx" class="clip" src="sfx/sfx_mix.mp3" data-start="0.000" '
+            f'data-duration="{dur:.3f}" data-volume="1" data-track-index="3"></audio>'
+        )
+
+    # Pictures are listed in the page so they are loaded before the first frame is captured
+    image_tags = [
+        f'        <img id="shot-{p.stem}" data-shot="{p.stem}" src="assets/images/{p.name}" alt="" />'
+        for p in sorted((ROOT / "assets" / "images").glob("*.webp"))
+    ]
+
     html = f"""<!doctype html>
 <html lang="ta">
   <head>
@@ -69,15 +82,22 @@ def main() -> None:
 {chr(10).join(chapter_markers)}
 
       <!-- Voiceover audio clips synced to SRT timeline -->
-{chr(10).join(audio_tags)}{bgm_tag}
+{chr(10).join(audio_tags)}{bgm_tag}{sfx_tag}
 
-      <!-- Animated procedural Canvas 2D stage -->
+      <!-- Story pictures (hidden; drawn onto the canvas by assets/cinema.js) -->
+      <div id="shot-assets">
+{chr(10).join(image_tags)}
+      </div>
+
+      <!-- Picture, camera and effects canvas -->
       <canvas id="stage-canvas" width="1920" height="1080" data-layout-allow-overflow></canvas>
       <div id="atmosphere-layer"></div>
       <div id="film-grain"></div>
       <div id="cinema-frame"></div>
       <div id="dim"></div>
       <div id="scrim"></div>
+      <div id="scrim-top"></div>
+      <div id="scrim-side"></div>
 
       <!-- Sharp HarfBuzz Tamil overlay layers (populated per scene by player.js) -->
       <div id="overlay-layer"></div>
@@ -115,6 +135,8 @@ def main() -> None:
 
     <script src="assets/data/timeline.js"></script>
     <script src="assets/engine.js"></script>
+    <script src="assets/data/shots.js"></script>
+    <script src="assets/cinema.js"></script>
     <script src="assets/scenes/ch1.js"></script>
     <script src="assets/scenes/ch2.js"></script>
     <script src="assets/scenes/ch3.js"></script>

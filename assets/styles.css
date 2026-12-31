@@ -37,7 +37,8 @@ html, body {
   background: var(--bg);
 }
 
-.hf-marker {
+.hf-marker,
+#shot-assets {
   display: none;
 }
 
@@ -55,8 +56,8 @@ html, body {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 88% 82% at 50% 48%, transparent 50%, rgba(2, 4, 10, 0.56) 100%),
-    linear-gradient(180deg, rgba(2, 4, 10, 0.36) 0%, transparent 16%, transparent 74%, rgba(2, 4, 10, 0.68) 100%);
+    radial-gradient(ellipse 92% 86% at 50% 48%, transparent 58%, rgba(2, 4, 10, 0.55) 100%),
+    linear-gradient(180deg, rgba(2, 4, 10, 0.26) 0%, transparent 14%, transparent 80%, rgba(2, 4, 10, 0.5) 100%);
 }
 
 #film-grain {
@@ -89,10 +90,33 @@ html, body {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 360px;
+  height: 480px;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 0%, rgba(4, 6, 14, 0.65) 55%, rgba(4, 6, 14, 0.88) 100%);
+  background: linear-gradient(180deg, transparent 0%, rgba(4, 6, 14, 0.18) 22%, rgba(4, 6, 14, 0.46) 40%,
+    rgba(4, 6, 14, 0.68) 60%, rgba(4, 6, 14, 0.82) 80%, rgba(4, 6, 14, 0.88) 100%);
   opacity: 0;
+}
+
+#scrim-top,
+#scrim-side {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+#scrim-top {
+  width: 100%;
+  height: 440px;
+  background: linear-gradient(180deg, rgba(4, 6, 14, 0.86) 0%, rgba(4, 6, 14, 0.76) 25%, rgba(4, 6, 14, 0.56) 50%,
+    rgba(4, 6, 14, 0.3) 72%, rgba(4, 6, 14, 0.1) 88%, transparent 100%);
+}
+
+#scrim-side {
+  width: 1100px;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(4, 6, 14, 0.86) 0%, rgba(4, 6, 14, 0.6) 58%, transparent 100%);
 }
 
 /* Sharp HarfBuzz Tamil overlays */
@@ -407,6 +431,61 @@ html, body {
   background: var(--gold);
 }
 
+/* Title cards that sit over pictures */
+.ov-lower[data-replaces-sub] {
+  bottom: 62px;
+}
+
+/* dark pool behind large titles so gold text stays readable on bright art */
+.ov-lower:has(> .hero-title),
+.ov-lower:has(> .stat-row) {
+  bottom: 165px;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  background: radial-gradient(ellipse closest-side, rgba(3, 5, 12, 0.9) 0%, rgba(3, 5, 12, 0.76) 55%, transparent 100%);
+}
+
+.ov-center:has(> .hero-title) {
+  background: radial-gradient(ellipse 50% 40% at 50% 50%, rgba(3, 5, 12, 0.9) 0%, rgba(3, 5, 12, 0.7) 55%, transparent 100%);
+}
+
+.ov-item .hero-title.gold,
+.ov-item .hero-title.cyan {
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.95)) drop-shadow(0 6px 24px rgba(0, 0, 0, 0.9));
+}
+
+.ov-item .hero-sub,
+.ov-item .kicker {
+  color: var(--ivory);
+  text-shadow: 0 0 6px #000, 0 2px 14px #000, 0 0 28px rgba(0, 0, 0, 0.9);
+}
+
+.ov-item .kicker {
+  color: var(--gold);
+}
+
+.ov-left .big-label {
+  font-size: 48px;
+}
+
+.ov-lower .quote-box {
+  padding: 20px 48px;
+  background: radial-gradient(ellipse at center, rgba(8, 11, 24, 0.82) 0%, rgba(8, 11, 24, 0.5) 100%);
+}
+
+.ov-lower .quote-text {
+  font-size: 36px;
+}
+
+.ov-lower .hero-title {
+  margin-top: 6px;
+}
+
+.grid-4.grid-row {
+  grid-template-columns: repeat(4, auto);
+  gap: 22px;
+}
+
 /* Persistent top-left chapter HUD pill */
 #chapter-hud {
   position: absolute;
@@ -466,7 +545,7 @@ html, body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: radial-gradient(circle at 50% 48%, rgba(16, 22, 42, 0.92), rgba(4, 6, 12, 0.98));
+  background: radial-gradient(circle at 50% 48%, rgba(10, 14, 30, 0.72), rgba(3, 4, 10, 0.82));
   opacity: 0;
   visibility: hidden;
   pointer-events: none;

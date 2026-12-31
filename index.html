@@ -36,14 +36,117 @@
       <audio id="vo-ch6" class="clip" src="voiceover/arjuna'sjourneyCP6.mp3" data-start="496.320" data-duration="109.479" data-volume="1" data-fade-in="0.08" data-fade-out="0.12" data-track-index="1"></audio>
       <audio id="vo-ch7" class="clip" src="voiceover/arjuna'sjourneyCP7.mp3" data-start="608.899" data-duration="60.291" data-volume="1" data-fade-in="0.08" data-fade-out="0.12" data-track-index="1"></audio>
       <!-- Optional BGM: add bgm/bgm_mix.mp3 and re-run scripts/generate_index.py -->
+      <audio id="sfx" class="clip" src="sfx/sfx_mix.mp3" data-start="0.000" data-duration="672.190" data-volume="1" data-track-index="3"></audio>
 
-      <!-- Animated procedural Canvas 2D stage -->
+      <!-- Story pictures (hidden; drawn onto the canvas by assets/cinema.js) -->
+      <div id="shot-assets">
+        <img id="shot-01" data-shot="01" src="assets/images/01.webp" alt="" />
+        <img id="shot-02" data-shot="02" src="assets/images/02.webp" alt="" />
+        <img id="shot-03" data-shot="03" src="assets/images/03.webp" alt="" />
+        <img id="shot-04" data-shot="04" src="assets/images/04.webp" alt="" />
+        <img id="shot-05" data-shot="05" src="assets/images/05.webp" alt="" />
+        <img id="shot-06" data-shot="06" src="assets/images/06.webp" alt="" />
+        <img id="shot-07" data-shot="07" src="assets/images/07.webp" alt="" />
+        <img id="shot-08" data-shot="08" src="assets/images/08.webp" alt="" />
+        <img id="shot-09" data-shot="09" src="assets/images/09.webp" alt="" />
+        <img id="shot-10" data-shot="10" src="assets/images/10.webp" alt="" />
+        <img id="shot-11" data-shot="11" src="assets/images/11.webp" alt="" />
+        <img id="shot-12" data-shot="12" src="assets/images/12.webp" alt="" />
+        <img id="shot-13" data-shot="13" src="assets/images/13.webp" alt="" />
+        <img id="shot-14" data-shot="14" src="assets/images/14.webp" alt="" />
+        <img id="shot-15" data-shot="15" src="assets/images/15.webp" alt="" />
+        <img id="shot-16" data-shot="16" src="assets/images/16.webp" alt="" />
+        <img id="shot-17" data-shot="17" src="assets/images/17.webp" alt="" />
+        <img id="shot-18" data-shot="18" src="assets/images/18.webp" alt="" />
+        <img id="shot-19" data-shot="19" src="assets/images/19.webp" alt="" />
+        <img id="shot-20" data-shot="20" src="assets/images/20.webp" alt="" />
+        <img id="shot-21" data-shot="21" src="assets/images/21.webp" alt="" />
+        <img id="shot-22" data-shot="22" src="assets/images/22.webp" alt="" />
+        <img id="shot-23" data-shot="23" src="assets/images/23.webp" alt="" />
+        <img id="shot-24" data-shot="24" src="assets/images/24.webp" alt="" />
+        <img id="shot-25" data-shot="25" src="assets/images/25.webp" alt="" />
+        <img id="shot-26" data-shot="26" src="assets/images/26.webp" alt="" />
+        <img id="shot-27" data-shot="27" src="assets/images/27.webp" alt="" />
+        <img id="shot-28" data-shot="28" src="assets/images/28.webp" alt="" />
+        <img id="shot-29" data-shot="29" src="assets/images/29.webp" alt="" />
+        <img id="shot-30" data-shot="30" src="assets/images/30.webp" alt="" />
+        <img id="shot-31" data-shot="31" src="assets/images/31.webp" alt="" />
+        <img id="shot-32" data-shot="32" src="assets/images/32.webp" alt="" />
+        <img id="shot-33" data-shot="33" src="assets/images/33.webp" alt="" />
+        <img id="shot-34" data-shot="34" src="assets/images/34.webp" alt="" />
+        <img id="shot-35" data-shot="35" src="assets/images/35.webp" alt="" />
+        <img id="shot-36" data-shot="36" src="assets/images/36.webp" alt="" />
+        <img id="shot-37" data-shot="37" src="assets/images/37.webp" alt="" />
+        <img id="shot-38" data-shot="38" src="assets/images/38.webp" alt="" />
+        <img id="shot-39" data-shot="39" src="assets/images/39.webp" alt="" />
+        <img id="shot-40" data-shot="40" src="assets/images/40.webp" alt="" />
+        <img id="shot-41" data-shot="41" src="assets/images/41.webp" alt="" />
+        <img id="shot-42" data-shot="42" src="assets/images/42.webp" alt="" />
+        <img id="shot-43" data-shot="43" src="assets/images/43.webp" alt="" />
+        <img id="shot-44" data-shot="44" src="assets/images/44.webp" alt="" />
+        <img id="shot-45" data-shot="45" src="assets/images/45.webp" alt="" />
+        <img id="shot-46" data-shot="46" src="assets/images/46.webp" alt="" />
+        <img id="shot-47" data-shot="47" src="assets/images/47.webp" alt="" />
+        <img id="shot-48" data-shot="48" src="assets/images/48.webp" alt="" />
+        <img id="shot-49" data-shot="49" src="assets/images/49.webp" alt="" />
+        <img id="shot-50" data-shot="50" src="assets/images/50.webp" alt="" />
+        <img id="shot-51" data-shot="51" src="assets/images/51.webp" alt="" />
+        <img id="shot-52" data-shot="52" src="assets/images/52.webp" alt="" />
+        <img id="shot-53" data-shot="53" src="assets/images/53.webp" alt="" />
+        <img id="shot-54" data-shot="54" src="assets/images/54.webp" alt="" />
+        <img id="shot-55" data-shot="55" src="assets/images/55.webp" alt="" />
+        <img id="shot-56" data-shot="56" src="assets/images/56.webp" alt="" />
+        <img id="shot-57" data-shot="57" src="assets/images/57.webp" alt="" />
+        <img id="shot-58" data-shot="58" src="assets/images/58.webp" alt="" />
+        <img id="shot-59" data-shot="59" src="assets/images/59.webp" alt="" />
+        <img id="shot-60" data-shot="60" src="assets/images/60.webp" alt="" />
+        <img id="shot-61" data-shot="61" src="assets/images/61.webp" alt="" />
+        <img id="shot-62" data-shot="62" src="assets/images/62.webp" alt="" />
+        <img id="shot-63" data-shot="63" src="assets/images/63.webp" alt="" />
+        <img id="shot-64" data-shot="64" src="assets/images/64.webp" alt="" />
+        <img id="shot-65" data-shot="65" src="assets/images/65.webp" alt="" />
+        <img id="shot-66" data-shot="66" src="assets/images/66.webp" alt="" />
+        <img id="shot-67" data-shot="67" src="assets/images/67.webp" alt="" />
+        <img id="shot-68" data-shot="68" src="assets/images/68.webp" alt="" />
+        <img id="shot-69" data-shot="69" src="assets/images/69.webp" alt="" />
+        <img id="shot-70" data-shot="70" src="assets/images/70.webp" alt="" />
+        <img id="shot-71" data-shot="71" src="assets/images/71.webp" alt="" />
+        <img id="shot-72" data-shot="72" src="assets/images/72.webp" alt="" />
+        <img id="shot-73" data-shot="73" src="assets/images/73.webp" alt="" />
+        <img id="shot-74" data-shot="74" src="assets/images/74.webp" alt="" />
+        <img id="shot-75" data-shot="75" src="assets/images/75.webp" alt="" />
+        <img id="shot-76" data-shot="76" src="assets/images/76.webp" alt="" />
+        <img id="shot-77" data-shot="77" src="assets/images/77.webp" alt="" />
+        <img id="shot-78" data-shot="78" src="assets/images/78.webp" alt="" />
+        <img id="shot-79" data-shot="79" src="assets/images/79.webp" alt="" />
+        <img id="shot-80" data-shot="80" src="assets/images/80.webp" alt="" />
+        <img id="shot-81" data-shot="81" src="assets/images/81.webp" alt="" />
+        <img id="shot-82" data-shot="82" src="assets/images/82.webp" alt="" />
+        <img id="shot-83" data-shot="83" src="assets/images/83.webp" alt="" />
+        <img id="shot-84" data-shot="84" src="assets/images/84.webp" alt="" />
+        <img id="shot-85" data-shot="85" src="assets/images/85.webp" alt="" />
+        <img id="shot-86" data-shot="86" src="assets/images/86.webp" alt="" />
+        <img id="shot-87" data-shot="87" src="assets/images/87.webp" alt="" />
+        <img id="shot-88" data-shot="88" src="assets/images/88.webp" alt="" />
+        <img id="shot-89" data-shot="89" src="assets/images/89.webp" alt="" />
+        <img id="shot-90" data-shot="90" src="assets/images/90.webp" alt="" />
+        <img id="shot-91" data-shot="91" src="assets/images/91.webp" alt="" />
+        <img id="shot-92" data-shot="92" src="assets/images/92.webp" alt="" />
+        <img id="shot-93" data-shot="93" src="assets/images/93.webp" alt="" />
+        <img id="shot-94" data-shot="94" src="assets/images/94.webp" alt="" />
+        <img id="shot-95" data-shot="95" src="assets/images/95.webp" alt="" />
+        <img id="shot-96" data-shot="96" src="assets/images/96.webp" alt="" />
+      </div>
+
+      <!-- Picture, camera and effects canvas -->
       <canvas id="stage-canvas" width="1920" height="1080" data-layout-allow-overflow></canvas>
       <div id="atmosphere-layer"></div>
       <div id="film-grain"></div>
       <div id="cinema-frame"></div>
       <div id="dim"></div>
       <div id="scrim"></div>
+      <div id="scrim-top"></div>
+      <div id="scrim-side"></div>
 
       <!-- Sharp HarfBuzz Tamil overlay layers (populated per scene by player.js) -->
       <div id="overlay-layer"></div>
@@ -81,6 +184,8 @@
 
     <script src="assets/data/timeline.js"></script>
     <script src="assets/engine.js"></script>
+    <script src="assets/data/shots.js"></script>
+    <script src="assets/cinema.js"></script>
     <script src="assets/scenes/ch1.js"></script>
     <script src="assets/scenes/ch2.js"></script>
     <script src="assets/scenes/ch3.js"></script>

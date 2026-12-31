@@ -20,6 +20,9 @@
   const fadeCover = document.getElementById('fade-cover');
   const scrim = document.getElementById('scrim');
   const dimLayer = document.getElementById('dim');
+  const scrimTop = document.getElementById('scrim-top');
+  const scrimSide = document.getElementById('scrim-side');
+  const grain = document.getElementById('film-grain');
 
   // Pre-mount each chapter's HTML overlay inside its own container
   const sceneEls = {};
@@ -84,14 +87,24 @@
 
   function shadeBehindText(sceneEl) {
     let low = 0;
+    let top = 0;
+    let side = 0;
     let dim = 0;
+    let quoteUp = false;
     for (const el of sceneEl.querySelectorAll('.ov-item')) {
       const o = parseFloat(el.style.opacity) || 0;
       if (el.classList.contains('ov-lower')) low = Math.max(low, o);
+      if (el.classList.contains('ov-top')) top = Math.max(top, o);
+      if (el.dataset.side) side = Math.max(side, o * Number(el.dataset.side));
       if (el.dataset.dim) dim = Math.max(dim, o * Number(el.dataset.dim));
+      if (el.dataset.replacesSub && o > 0.5) quoteUp = true;
     }
-    scrim.style.opacity = low.toFixed(3);
+    // keep a soft shade behind the subtitles even when no title is up
+    scrim.style.opacity = Math.max(0.55, low).toFixed(3);
+    scrimTop.style.opacity = top.toFixed(3);
+    scrimSide.style.opacity = side.toFixed(3);
     dimLayer.style.opacity = dim.toFixed(3);
+    return quoteUp;
   }
 
   let currentChapterId = null;
@@ -118,11 +131,14 @@
 
     // Clear & draw deterministic Canvas 2D frame
     ctx.clearRect(0, 0, H.W, H.H);
+    window.CINE.render(ctx, ch.id, lt, ch.duration);
     const sceneMod = SCENES[ch.id];
     if (sceneMod && sceneMod.draw) {
       sceneMod.draw(ctx, lt, ch.duration, ch, H, ui);
     }
-    shadeBehindText(sceneEls[ch.id]);
+    const quoteUp = shadeBehindText(sceneEls[ch.id]);
+    const frame = Math.floor(t * 30);
+    grain.style.backgroundPosition = `${(frame * 7) % 6}px ${(frame * 5) % 6}px`;
 
     // Fullscreen chapter bumper during lead-in (chapters 2..7)
     const showBumper = ch.id !== 'ch1';
@@ -145,7 +161,8 @@
 
     // Exact SRT subtitle cue rendering
     const cue = findActiveCue(ch.cues, lt);
-    if (cue) {
+    // a quote card that shows the spoken words takes the subtitle's place
+    if (cue && !quoteUp) {
       const ca = H.windowEnv(lt, cue.start, cue.end, 0.12, 0.12);
       if (subtitleBox.textContent !== cue.text) {
         subtitleBox.textContent = cue.text;
